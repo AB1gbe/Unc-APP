@@ -14,6 +14,7 @@ Files: `/uploads/listings/*`, `/uploads/avatars/*` and `/uploads/stories/*` (ses
 | GET | `/api/health` | — | `{ok:true}` |
 | POST | `/api/auth/phone`, `/api/auth/phone/verify` | email + Terms | Phone codes, session 102 ([[Phone Codes]]) |
 | GET | `/api/meta` | — | categories + currencies |
+| GET | `/api/meta` (session 107) | — | also `business` {name, cr, address, email} from `BUSINESS_*` and `testSite` |
 | GET | `/api/page-meta?path=` | — | `{title, description, tags}` for a page (session 103): used by the Cloudflare worker for link previews and titles |
 | GET | `/robots.txt`, `/sitemap.xml` | — | Session 103. Test site: `Disallow: /`. Sitemap: section pages + open, real (not sample) ads |
 
@@ -305,3 +306,9 @@ Session 84: `section=forsale` everywhere a section is accepted. Posting For sale
 | DELETE | `/api/team/:businessId` | team member | leave |
 
 `POST /api/listings` returns `paid: {amount, from: free/credit/card}`; 402 when the card is declined. `/api/auth/me` user has `actor` when a team member is using the business. Team members get 403 on owner-only paths (see `OWNER_ONLY` in `app.js`).
+
+## Session 107 changes
+- `POST /api/kyc` needs `consent=yes` (400 `field: consent` otherwise); `consent_at` is saved.
+- `POST/PATCH /api/listings` (housing) needs `advertiser` (`owner`|`agent`). An agent also needs `reraLicence` and `ownerApproval=true`. Listings return `advertiser` and `reraLicence`.
+- `GET /api/members/:id` returns `sample` (a demo account).
+- `GET /api/admin/kyc/:id`: photo links are `null` after the photos are deleted (30 days after the decision).

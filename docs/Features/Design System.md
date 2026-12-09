@@ -133,3 +133,13 @@ See [[ADR-078 Square corners]]: always `border-radius: var(--radius)` (2px) or `
   - `client/src/components/ColourSwitcher.jsx`;
   - `colourSwitcher` in `/api/meta`.
 - **Remove it before launch:** delete `<ColourSwitcher />` from `client/src/components/Layout.jsx`, or just remove `TEST_SITE`.
+
+## Contrast and focus (session 107)
+- The axe check found a few pairs under 4.5:1, so the colours are a little deeper:
+  - `--brand` #1877af → #1672a8;
+  - `--warn`/`--bad` #d6262a → #c62025;
+  - `--muted` #64707d → #5b6672.
+- Links inside sentences are underlined.
+- Every link, button and tick box shows a 3px outline when reached with the keyboard.
+- The site footer and the one-time cookie notice were added.
+- Check with `npm run e2e:a11y`.

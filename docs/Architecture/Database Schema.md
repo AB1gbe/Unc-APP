@@ -209,3 +209,9 @@ See [[ADR-077 Business accounts, paying for ads and teams]].
 ## Migration 46 (session 102): phone codes
 - `users.phone` (`+973XXXXXXXX`, unique when set), `users.phone_verified_at`.
 - `phone_codes` (one row per member): `phone`, `code_hash`, `expires_at`, `attempts`, `sends`, `first_sent_at` (for the 5-a-day limit). See [[Phone Codes]].
+
+## Migrations 47–49 (session 107): legal and compliance
+- 47: deletes demo ratings, stories and deals between demo members, and clears demo avatars (no fake reviews or borrowed faces).
+- 48: `kyc_submissions.photos_deleted_at` (ID photos and selfie deleted 30 days after the decision) and `consent_at`.
+- 49: `listings.advertiser` (`owner`/`agent`, housing) and `listings.rera_licence`.
+See [[Legal and Compliance]].

@@ -113,3 +113,4 @@ One note per working session (each chat with the AI, or each time you work on it
 | 2026-11-16 | [[2026-11-16 Session 104]] | Colorway: sky blue, cloud white, scarlet (green stays for go) |
 | 2026-11-17 | [[2026-11-17 Session 105]] | Colour options A–E drawn on the real app; colour switcher on the test site |
 | 2026-12-09 | [[2026-12-09 Session 106]] | Next steps; full research on running Unc in Bahrain (company, laws, tax, market) and an ordered launch plan |
+| 2026-12-09 | [[2026-12-09 Session 107]] | Legal and compliance pack: Terms v2, Privacy, Cookies, Refunds, consent, ID photo deletion, RERA, no fake reviews, accessibility |

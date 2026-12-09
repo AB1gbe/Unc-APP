@@ -38,6 +38,11 @@ All settings live in `server/src/config.js`. Each reads an environment variable 
 | `TWILIO_ACCOUNT_SID` | — | For `SMS_TRANSPORT=twilio` |
 | `TWILIO_AUTH_TOKEN` | — | For `SMS_TRANSPORT=twilio` (a secret) |
 | `TWILIO_FROM` | — | The number or sender name texts come from |
+| `BUSINESS_NAME` | — | Company name shown in the footer and legal pages (session 107). Leave empty until the CR is issued: the site then says "not yet a registered company" |
+| `BUSINESS_CR` | — | CR number shown next to the name |
+| `BUSINESS_ADDRESS` | — | Registered address |
+| `BUSINESS_EMAIL` | — | Contact email for privacy, refunds and copyright requests (else the Get help page) |
+| `CHROMIUM_PATH` | — | Browser tests only: path to a Chrome/Chromium when Playwright's own is missing |
 | `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | generated | **Optional.** Keys for phone notifications ([[Push Notifications]]). Empty = made automatically once and kept in `server/data/vapid.json`. Set them only if that folder isn't kept between deploys. Make a pair with `npx web-push generate-vapid-keys` (inside `Unc-APP`). Never change them casually: every phone would have to turn notifications on again. |
 | `VAPID_SUBJECT` | `APP_URL` if it starts with https, else `mailto:admin@unc.local` | Contact the push services can use. iPhones refuse fake addresses: set your real site address (`https://…`) or `mailto:you@yourdomain.com` when you go live. |
 

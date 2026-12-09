@@ -29,6 +29,7 @@ Unc-APP/
 │   ├── contact-details.js  hasContactDetails() (moved from server, session 82)
 │   ├── trust.js            postNeeds(): who needs what to post; normalizePhone(), maskPhone() (session 102, ADR-082)
 │   ├── search.js           normalizeSearch(), sqlNormalize(), searchTerms(): Arabic-aware search (session 103)
+│   ├── (scam-check.js also holds banned items, session 107)
 │   ├── page-meta.js        applyMeta(): page title, description, preview tags (session 103)
 │   ├── money.js            formatMoney(): "BD 120" / "120 د.ب", CURRENCY = 'BHD' (session 80)
 │   └── contact-mask.js     Hides numbers, emails, links and @handles as 📵 until a price is agreed: maskContacts(), hasContacts(), HIDDEN (session 40)
@@ -265,3 +266,9 @@ Unc-APP/
 - `cloudflare/`: `worker.js`, `start.js`, `shims/` (`storage.js`, `sqlite.js`, `fs.js`). See [[Step 69 - Cloudflare test site]].
 - `scripts/copy-demo-photos.mjs`: run by `npm run build`; copies the demo photos into `client/dist/demo-photos/`.
 
+**Session 107 additions:**
+- `client/src/legal/content.js`: the words of the Terms, Privacy, Cookie and Refund pages.
+- `client/src/pages/Terms.jsx`: renders all four, plus `BusinessDetails`.
+- `client/src/pages/Credits.jsx`: photo credits.
+- `client/src/components/SiteFooter.jsx`, `CookieNotice.jsx`.
+- `e2e/a11y.mjs`: the axe-core and keyboard check (`npm run e2e:a11y`).

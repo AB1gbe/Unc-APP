@@ -74,3 +74,8 @@ Example outline for **Stripe Identity** (same shape for Persona/Sumsub/Onfido):
 5. Set `KYC_PROVIDER=stripe`. Update `Verification.jsx` to redirect to `redirectUrl`.
 6. Write tests that fake the webhook call.
 > This is a plan, not yet built or tested. Record what actually happens in [[Mistakes and Fixes]] when doing it.
+
+## Consent and keeping photos short (session 107)
+- The form has a required box: "I agree that Unc checks my ID photos and selfie…". The server refuses an ID check without `consent=yes`, and saves `consent_at`.
+- The ID photos and selfie are deleted **30 days after the decision** (`purgeKycPhotos`, hourly). Kept: the decision, name, date of birth, the last 4 characters, the one-way code and (businesses) the CR document. The admin page says when photos are gone.
+- See [[ADR-085 Legal and compliance pack]].

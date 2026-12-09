@@ -59,3 +59,9 @@ See [[ADR-073 Marketplace layout and light colours]]. The home page is now **Mar
 
 ## Home page top (session 91)
 See [[ADR-079 Tagline, featured tiles, one ad per row]]: tagline "Buy, sell and connect with people near you", search, then a sideways row of featured tiles (`FEATURED` in `client/src/pages/Board.jsx`, pictures in `client/public/art/`), then Today's picks. On phones every ad gets its own row.
+
+## RERA, jobs and banned items (session 107)
+- **Housing:** "Who is advertising?" (owner, or licensed agent). An agent enters their **RERA licence number**, which is shown on the ad, and ticks "I have the owner's approval". Owner ads show "Direct from owner".
+- **Jobs:** the form says job ads may not ask job seekers for money, and that everyone who posts a job passes the ID check.
+- **Banned items:** weapons, drugs, alcohol and fake documents are held for a person to check ("May be an item that is not allowed"); look-alikes such as "glue gun" are not.
+- See [[Legal and Compliance]].

@@ -109,11 +109,12 @@ This vault is the complete record of the project: **how** everything was built, 
 - [[Step 76 - Launch readiness]]
 - [[Step 77 - Phone code for casual sellers]]
 - [[Step 78 - Search and link previews]]
+- [[Step 79 - Legal and compliance pack]]
 - [[Test Logins]] (demo accounts for the test site)
 
 ### How it works
 - [[Architecture Overview]] · [[Folder Map]] · [[Database Schema]] · [[API Reference]]
-- Features: [[KYC Verification]] · [[Listing-Bound Messaging]] · [[Email Verification]] · [[Email Sending]] · [[Password Reset]] · [[Ratings]] · [[Arabic and RTL]] · [[Profiles and Onboarding]] · [[Phones and Devices]] · [[Photos]] · [[Saved Requests and Notifications]] · [[Push Notifications]] · [[Social Touches]] · [[Shop Pages]] · [[Choosing, Alerts and Safety]] · [[Privacy, Demand and Trust]] · [[Your Data, Dashboard and Care]] · [[Deals, Terms, Cards and Installments]] · [[Orders, Wallet, Invites and Video]] · [[Get Help]] · [[Admin and Moderation]] · [[Phone Codes]] · [[Search]] · [[Design System]]
+- Features: [[KYC Verification]] · [[Listing-Bound Messaging]] · [[Email Verification]] · [[Email Sending]] · [[Password Reset]] · [[Ratings]] · [[Arabic and RTL]] · [[Profiles and Onboarding]] · [[Phones and Devices]] · [[Photos]] · [[Saved Requests and Notifications]] · [[Push Notifications]] · [[Social Touches]] · [[Shop Pages]] · [[Choosing, Alerts and Safety]] · [[Privacy, Demand and Trust]] · [[Your Data, Dashboard and Care]] · [[Deals, Terms, Cards and Installments]] · [[Orders, Wallet, Invites and Video]] · [[Get Help]] · [[Admin and Moderation]] · [[Phone Codes]] · [[Search]] · [[Legal and Compliance]] · [[Design System]]
 
 ### Why it is built this way
 - [[Decisions Index]] — every decision record (ADR) with the options we compared
@@ -185,6 +186,7 @@ This vault is the complete record of the project: **how** everything was built, 
 | WhatsApp/Google previews and page titles on Cloudflare, robots.txt + sitemap.xml, Arabic-aware any-order search | ✅ **live** (PR #45) → [[ADR-083 Search and link previews]], [[Search]] |
 | Colorway: sky blue, cloud white, scarlet logo dot; green still means go | ✅ **live** (PR #46) → [[ADR-084 Sky blue, cloud white and scarlet]] |
 | Colour switcher on the test site (options A–E) while the owner picks colours | ✅ live after PR #47 → [[Colour Options 2026-11-17]] |
-| API tests | ✅ 242 passing |
-| Browser tests: English journey, Arabic journey, all devices | ✅ passing (`npm run e2e`, `e2e:ar`, `e2e:devices`) |
+| Legal and compliance pack: Terms v2, Privacy, Cookies, Refunds, footer + company details, cookie notice, ID-check consent + photos deleted after 30 days, RERA fields, banned items, no fake reviews, accessibility check | ✅ on the branch → [[Legal and Compliance]] |
+| API tests | ✅ 252 passing |
+| Browser tests: English journey, Arabic journey, all devices, accessibility | ✅ passing (`npm run e2e`, `e2e:ar`, `e2e:devices`, `e2e:a11y`) |
 | Automated KYC provider (Stripe Identity etc.) | ⏳ interface ready — see [[KYC Verification]] |
