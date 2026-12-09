@@ -54,6 +54,9 @@ export function listingView(row, images = []) {
     // Craigslist-style sections (session 82).
     section: row.section ?? 'wanted',
     bedrooms: row.bedrooms ?? null,
+    // RERA (session 107): who advertises a home, and an agent's licence number.
+    advertiser: row.advertiser ?? null,
+    reraLicence: row.rera_licence ?? null,
     furnished: row.furnished == null ? null : row.furnished === 1,
     jobType: row.job_type ?? null,
     // Held for a scam check: only the poster (and admins) can see it.
@@ -333,11 +336,11 @@ export function listingRoutes(db) {
       id = tx(db, () => {
         const info = db.prepare(`
           INSERT INTO listings (buyer_id, title, description, category, budget_min, budget_max, currency, city, needed_by, contact_rule, item_condition,
-            section, bedrooms, furnished, job_type, held_at, held_reason)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ${held.length ? "datetime('now')" : 'NULL'}, ?)
+            section, bedrooms, furnished, job_type, advertiser, rera_licence, held_at, held_reason)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ${held.length ? "datetime('now')" : 'NULL'}, ?)
         `).run(req.user.id, data.title, data.description, data.category, data.budgetMin, data.budgetMax,
           data.currency, data.city, data.neededBy, data.contactRule, data.condition,
-          data.section, data.bedrooms, data.furnished, data.jobType, held.length ? held.join('; ') : null);
+          data.section, data.bedrooms, data.furnished, data.jobType, data.advertiser, data.reraLicence, held.length ? held.join('; ') : null);
         const newId = Number(info.lastInsertRowid);
         insertPhotos(newId, photos.names, images.length);
         if (req.actorId) db.prepare('UPDATE listings SET posted_by = ? WHERE id = ?').run(req.actorId, newId);
@@ -372,9 +375,9 @@ export function listingRoutes(db) {
     const held = adChecks(db, req.user.id, data, row);
     db.prepare(`
       UPDATE listings SET title = ?, description = ?, category = ?, budget_min = ?, budget_max = ?, currency = ?,
-        city = ?, needed_by = ?, contact_rule = ?, item_condition = ?, bedrooms = ?, furnished = ?, job_type = ?, updated_at = datetime('now') WHERE id = ?
+        city = ?, needed_by = ?, contact_rule = ?, item_condition = ?, bedrooms = ?, furnished = ?, job_type = ?, advertiser = ?, rera_licence = ?, updated_at = datetime('now') WHERE id = ?
     `).run(data.title, data.description, data.category, data.budgetMin, data.budgetMax, data.currency,
-      data.city, data.neededBy, data.contactRule, data.condition, data.bedrooms, data.furnished, data.jobType, row.id);
+      data.city, data.neededBy, data.contactRule, data.condition, data.bedrooms, data.furnished, data.jobType, data.advertiser, data.reraLicence, row.id);
     if (held.length && !row.held_at) db.prepare(`UPDATE listings SET held_at = datetime('now'), held_reason = ? WHERE id = ?`).run(held.join('; '), row.id);
     res.json({ listing: withImages(db.prepare(`${BASE_SELECT} WHERE l.id = ?`).get(row.id)) });
   });
@@ -516,13 +519,24 @@ function readListingBody(body) {
   }
   // Housing: a monthly rent (kept in budget_min and budget_max), bedrooms
   // and furnished. Jobs: a job type and an optional monthly pay range.
-  data.bedrooms = null; data.furnished = null; data.jobType = null;
+  data.bedrooms = null; data.furnished = null; data.jobType = null; data.advertiser = null; data.reraLicence = null;
   if (section === 'housing') {
     data.budgetMin = v.int(body, 'rent', { min: 1, max: 100_000 });
     data.budgetMax = data.budgetMin;
     data.bedrooms = v.int(body, 'bedrooms', { min: 0, max: 20, optional: true });
     const f = body?.furnished;
     data.furnished = f === undefined || f === null || f === '' ? null : (f === true || f === 'true' || f === '1' || f === 1 ? 1 : 0);
+    // RERA (session 107): the owner, or a licensed agent who shows their
+    // licence number and has the owner's approval to advertise.
+    data.advertiser = v.oneOf(body, 'advertiser', ['owner', 'agent']);
+    if (data.advertiser === 'agent') {
+      const licence = v.str(body, 'reraLicence', { min: 3, max: 30 }).replace(/\s+/g, ' ');
+      if (!/^[A-Za-z0-9][A-Za-z0-9 /-]*$/.test(licence)) throw new HttpError(400, 'Please enter a valid RERA licence number.', { field: 'reraLicence' });
+      if (body?.ownerApproval !== true && body?.ownerApproval !== 'true') {
+        throw new HttpError(400, 'Agents must confirm they have the owner’s approval to advertise.', { field: 'ownerApproval' });
+      }
+      data.reraLicence = licence;
+    }
   }
   if (section === 'jobs') data.jobType = v.oneOf(body, 'jobType', JOB_TYPES);
   // For sale (session 84): one asking price, and new or used.

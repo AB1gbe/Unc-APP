@@ -61,6 +61,9 @@ export default function ListingDetail() {
           <div className="detail-facts">
             {l.section === 'housing' && <span><b>{l.bedrooms == null ? t('Not said') : l.bedrooms === 0 ? t('Studio') : l.bedrooms}</b><small>{t('Bedrooms')}</small></span>}
             {l.section === 'housing' && <span><b>{l.furnished == null ? t('Not said') : l.furnished ? t('Furnished') : t('Unfurnished')}</b><small>{t('Furnishing')}</small></span>}
+            {/* RERA (session 107): who advertises the home; an agent's licence number. */}
+            {l.section === 'housing' && l.advertiser === 'owner' && <span><b>{t('Direct from owner')}</b><small>{t('Advertiser')}</small></span>}
+            {l.section === 'housing' && l.advertiser === 'agent' && <span><b>{t('Licensed agent')}</b><small>{t('RERA licence')} <bdi className="ltr">{l.reraLicence}</bdi></small></span>}
             {l.section === 'jobs' && <span><b>{JOB_TYPE_LABEL[l.jobType]?.() ?? t('Not said')}</b><small>{t('Job type')}</small></span>}
             {l.section === 'forsale' && <span><b>{l.condition === 'new' ? t('New') : t('Used')}</b><small>{t('Condition')}</small></span>}
           </div>

@@ -19,7 +19,7 @@ export const TERMS = () => [
   ]],
   [t('2. Who can use Unc'), [
     t('You must be at least 18. One person or business, one account. The details you give must be true and your own.'),
-    t('Businesses (shops, companies, landlords and employers) need a valid Bahraini Commercial Registration (CR) and must pass the ID check. Team members act for the business and the business is responsible for what they do.'),
+    t('Businesses (such as shops, companies and real estate agencies) need a valid Bahraini Commercial Registration (CR) and must pass the ID check. Team members act for the business and the business is responsible for what they do.'),
     t('Keep your password safe. You are responsible for what happens on your account.'),
   ]],
   [t('3. Checks and badges'), [
@@ -32,7 +32,7 @@ export const TERMS = () => [
     t('Not allowed: stolen, fake or illegal items; weapons, ammunition and explosives; drugs and medicines; alcohol and tobacco products; animals and wildlife; adult content; documents, ID cards and accounts; money, gift cards and crypto; anything that needs a licence the seller does not have; and anything against the law of Bahrain.'),
     t('Never ask for money before the buyer has seen the item or the place, or before a job starts. Unc refuses or holds ads that look like scams.'),
     t('Housing: say whether you are the owner or a licensed real estate agent. Agents must give their RERA licence number, which is shown on the ad, and must have the owner’s approval to advertise.'),
-    t('Jobs: only businesses with a CR may post jobs. Never ask job seekers for money (for visas, training, uniforms or anything else). Do not discriminate. Unc is an ad board, not a recruitment agency.'),
+    t('Jobs: everyone who posts a job must pass the ID check, and a business must have a valid CR. Never ask job seekers for money (for visas, training, uniforms or anything else). Do not discriminate. Unc is an ad board, not a recruitment agency.'),
   ]],
   [t('5. Chats'), [
     t('Members contact each other only inside the chat of an ad or a request. Until a price is agreed, Unc hides phone numbers, emails and links in chats.'),

@@ -35,6 +35,19 @@ const TOO_GOOD = [
   /العمل\s+من\s+المنزل.{0,40}بدون\s+خبرة|بدون\s+خبرة.{0,40}العمل\s+من\s+المنزل/, /(أنا|انا)\s+(خارج|في\s+الخارج)/, /المفاتيح\s+(بالبريد|عبر\s+البريد|مع\s+المندوب)/,
 ];
 
+// Items not allowed on Unc (session 107; Terms section 4): weapons,
+// drugs, alcohol, fake documents. Held for a person to check rather than
+// refused, because the words also appear in honest ads ("glue gun",
+// "nail gun", "water gun"). Kept short on purpose: a person decides.
+const PROHIBITED = [
+  /(?<!(?:glue|nail|heat|water|spray|massage|staple|caulk|caulking|toy|nerf|grease|paint|soldering|hot\s?glue|tattoo)[\s-]?)\bguns?\b/i,
+  /\b(pistols?|revolvers?|rifles?|shotguns?|firearms?|ammunition|ammo|bullets|gun\s?powder)\b/i,
+  /\b(cannabis|marijuana|hashish|cocaine|heroin|captagon|tramadol|xanax|lyrica|pregabalin)\b/i,
+  /\b(whisky|whiskey|vodka|tequila|liquor|alcoholic\s+drinks?)\b/i,
+  /\b(fake|forged|counterfeit)\s+(ids?|passports?|cprs?|licen[cs]es?|documents?|certificates?)\b/i,
+  /(مسدس|بندقية|ذخيرة|حشيش|مخدرات|كبتاجون|ترامادول|خمور|ويسكي|فودكا|هوية مزورة|جواز مزور)/,
+];
+
 // Lowest believable monthly rent in Bahrain, in BD (2026 prices, rounded
 // down a lot so honest cheap ads pass). Below this an ad is held.
 export const MIN_RENT = { 'Rooms & shared': 40, 'Flats & apartments': 100, 'Villas & houses': 250, 'Offices & shops': 80 };
@@ -69,6 +82,7 @@ export function checkAd({ section, title = '', description = '', category = '', 
   }
   const hold = [];
   if (TOO_GOOD.some((re) => re.test(text))) hold.push('Wording often used in scams');
+  if (PROHIBITED.some((re) => re.test(text))) hold.push('May be an item that is not allowed');
   if (section === 'housing' && price != null && MIN_RENT[category] && price < MIN_RENT[category]) hold.push('Rent much lower than usual');
   if (section === 'jobs' && Math.max(price ?? 0, priceMax ?? 0) > MAX_PAY) hold.push('Pay much higher than usual');
   return { block: null, hold };

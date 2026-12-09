@@ -68,7 +68,7 @@ test('a For sale ad: one price, the description, and its own call to action', as
 test('housing rent shows per month; section pages have their own titles', async () => {
   const landlord = await t.user();
   const flat = (await landlord.post('/api/listings').send({
-    section: 'housing', title: '2 bedroom flat in Juffair', description: 'Sea view, bills not included, parking.',
+    section: 'housing', advertiser: 'owner', title: '2 bedroom flat in Juffair', description: 'Sea view, bills not included, parking.',
     category: 'Flats & apartments', rent: 380, bedrooms: 2, city: 'Juffair',
   }).expect(201)).body.listing;
   assert.match(meta(await page(`/requests/${flat.id}`), 'og:description'), /^BD 380 \/ month · Juffair/);

@@ -6,7 +6,7 @@ import { setup } from './helpers.js';
 import { checkAd } from '../../shared/scam-check.js';
 
 const t = await setup();
-const flat = (o = {}) => ({ section: 'housing', title: '2 bedroom flat in Juffair', description: 'Sea view, gym and pool, near the mall.', category: 'Flats & apartments', rent: 350, bedrooms: 2, furnished: true, city: 'Juffair', ...o });
+const flat = (o = {}) => ({ section: 'housing', advertiser: 'owner', title: '2 bedroom flat in Juffair', description: 'Sea view, gym and pool, near the mall.', category: 'Flats & apartments', rent: 350, bedrooms: 2, furnished: true, city: 'Juffair', ...o });
 const job = (o = {}) => ({ section: 'jobs', title: 'Barista for a cafe in Seef', description: 'Morning shifts, training given, friendly team.', category: 'Food & hospitality', jobType: 'full-time', budgetMin: 300, budgetMax: 400, city: 'Seef', ...o });
 const post = (agent, body) => agent.post('/api/listings').send(body);
 
@@ -97,10 +97,10 @@ test('replies to an ad: a private chat, a "reply" notification, and no public li
 
 test('the scam check by itself', () => {
   assert.equal(checkAd({ section: 'wanted', description: 'western union' }).block, null);
-  assert.ok(checkAd({ section: 'housing', description: 'Pay a deposit before viewing please' }).block);
+  assert.ok(checkAd({ section: 'housing', advertiser: 'owner', description: 'Pay a deposit before viewing please' }).block);
   assert.ok(checkAd({ section: 'jobs', description: 'Earn BD 500 a week from your phone' }).hold.length);
   assert.deepEqual(checkAd({ section: 'jobs', category: 'IT & tech', price: 900, priceMax: 4000, description: 'Senior developer role' }).hold, ['Pay much higher than usual']);
-  assert.deepEqual(checkAd({ section: 'housing', category: 'Rooms & shared', price: 80, description: 'Room near the souq' }), { block: null, hold: [] });
+  assert.deepEqual(checkAd({ section: 'housing', advertiser: 'owner', category: 'Rooms & shared', price: 80, description: 'Room near the souq' }), { block: null, hold: [] });
 });
 
 // For sale (session 84).
@@ -141,7 +141,7 @@ test('migration 43 keeps every listing, its section and its chats', async () => 
 
 // Session 102 (honest review point 7): disguised scam words and reports.
 test('the scam check sees through spaced-out and look-alike letters', () => {
-  const block = (d) => Boolean(checkAd({ section: 'housing', description: d }).block);
+  const block = (d) => Boolean(checkAd({ section: 'housing', advertiser: 'owner', description: d }).block);
   assert.ok(block('Pay by W e s t e r n  U n i o n please'));
   assert.ok(block('w3stern un1on only'));
   assert.ok(block('send a g.i.f.t c.a.r.d first'));

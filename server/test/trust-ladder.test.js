@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { setup } from './helpers.js';
 
 const t = await setup();
-const flat = (o = {}) => ({ section: 'housing', title: `Flat in Juffair ${Math.random().toString(36).slice(2, 6)}`, description: 'Two bedrooms, sea view.', category: 'Flats & apartments', rent: 350, bedrooms: 2, city: 'Juffair', ...o });
+const flat = (o = {}) => ({ section: 'housing', advertiser: 'owner', title: `Flat in Juffair ${Math.random().toString(36).slice(2, 6)}`, description: 'Two bedrooms, sea view.', category: 'Flats & apartments', rent: 350, bedrooms: 2, city: 'Juffair', ...o });
 const terms = (agent) => agent.post('/api/auth/terms').send({ accept: true }).expect(200);
 
 test('email only: can reply to an ad and chat, but cannot post or offer on a request', async () => {

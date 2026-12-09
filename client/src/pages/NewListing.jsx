@@ -16,7 +16,7 @@ import { checkAd } from '../../../shared/scam-check.js';
 import { appendPhotos } from '../images.js';
 import { JOB_TYPE_LABEL, SECTION_LABEL, SECTION_ORDER } from '../sections.js';
 
-const EMPTY = { title: '', description: '', category: '', budgetMin: '', budgetMax: '', currency: 'BHD', city: '', neededBy: '', contactRule: 'anyone', condition: 'any', rent: '', bedrooms: '', furnished: '', jobType: '', price: '' };
+const EMPTY = { title: '', description: '', category: '', budgetMin: '', budgetMax: '', currency: 'BHD', city: '', neededBy: '', contactRule: 'anyone', condition: 'any', rent: '', bedrooms: '', furnished: '', jobType: '', price: '', advertiser: '', reraLicence: '', ownerApproval: false };
 
 export default function NewListing() {
   const { id } = useParams();
@@ -57,7 +57,7 @@ export default function NewListing() {
       setForm({
         title: l.title, description: l.description, category: l.category, budgetMin: l.budgetMin ?? '',
         budgetMax: l.budgetMax ?? '', currency: 'BHD', city: l.city, neededBy: l.neededBy ?? '', contactRule: l.contactRule ?? 'anyone', condition: l.condition ?? 'any',
-        rent: l.section === 'housing' ? l.budgetMin ?? '' : '', price: l.section === 'forsale' ? l.budgetMin ?? '' : '', bedrooms: l.bedrooms ?? '', furnished: l.furnished == null ? '' : String(l.furnished), jobType: l.jobType ?? '',
+        rent: l.section === 'housing' ? l.budgetMin ?? '' : '', price: l.section === 'forsale' ? l.budgetMin ?? '' : '', bedrooms: l.bedrooms ?? '', furnished: l.furnished == null ? '' : String(l.furnished), jobType: l.jobType ?? '', advertiser: l.advertiser ?? '', reraLicence: l.reraLicence ?? '', ownerApproval: false,
       });
       setExisting(l.photos ?? []);
       setLoaded(true);
@@ -191,6 +191,27 @@ export default function NewListing() {
           </div>
         </div>
       )}
+      {/* RERA's advertising rules (session 107): owner, or a licensed agent
+          with their licence number and the owner's approval. */}
+      {section === 'housing' && (
+        <fieldset className="field">
+          <legend>{t('Who is advertising?')}</legend>
+          <label className="toggle-row"><input type="radio" name="advertiser" value="owner" required checked={form.advertiser === 'owner'} onChange={set('advertiser')} /> {t('I am the owner')}</label>
+          <label className="toggle-row"><input type="radio" name="advertiser" value="agent" required checked={form.advertiser === 'agent'} onChange={set('advertiser')} /> {t('I am a licensed real estate agent')}</label>
+          {form.advertiser === 'agent' && (
+            <>
+              <label htmlFor="reraLicence">{t('RERA licence number')}</label>
+              <input id="reraLicence" required minLength={3} maxLength={30} dir="ltr" value={form.reraLicence} onChange={set('reraLicence')} />
+              <div className="hint">{t('Shown on your ad, as RERA requires.')}</div>
+              <label className="toggle-row terms-check">
+                <input id="ownerApproval" type="checkbox" required checked={form.ownerApproval} onChange={(e) => setForm({ ...form, ownerApproval: e.target.checked })} />
+                <span>{t('I have the owner’s approval to advertise this property.')}</span>
+              </label>
+            </>
+          )}
+        </fieldset>
+      )}
+      {section === 'jobs' && <div className="alert info small">{t('Job ads may not ask job seekers for any money: no fees for visas, training, uniforms or anything else. Everyone who posts a job must pass the ID check.')}</div>}
       {section === 'jobs' && (
         <div className="field">
           <label htmlFor="jobType">{t('Job type')}</label>

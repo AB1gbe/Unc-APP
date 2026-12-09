@@ -1153,3 +1153,6 @@ html.side-collapsed .side-logo .logo-word { display: none; }
 .cookie-notice { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; padding: .6rem .85rem; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); font-size: .88rem; }
 .cookie-notice p { margin: 0; flex: 1 1 16rem; }
 .cookie-notice .btn { min-height: 44px; }
+/* The "Who is advertising?" group on housing ads (session 107). */
+fieldset.field { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
+fieldset.field legend { font-weight: 600; font-size: .9rem; margin-bottom: .3rem; padding: 0; }

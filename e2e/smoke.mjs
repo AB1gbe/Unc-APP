@@ -522,8 +522,13 @@ await buyer.fill('#description', 'Sea view, gym, bills included. Available now.'
 await buyer.fill('#rent', '240');
 await buyer.fill('#bedrooms', '0');
 await buyer.selectOption('#furnished', 'true');
+// RERA (session 107): an agent gives a licence number and the owner's approval.
+await buyer.check('input[name=advertiser][value=agent]');
+await buyer.fill('#reraLicence', 'RB-12345');
+await buyer.check('#ownerApproval');
 await buyer.click('button:has-text("Post ad")');
 await buyer.waitForSelector('h1:has-text("Furnished studio in Juffair")');
+await buyer.waitForSelector('.detail-facts:has-text("RB-12345")');
 await buyer.waitForSelector('.detail-price:has-text("/ month")');
 await shot(buyer, '40-housing-ad');
 const adUrl = buyer.url();

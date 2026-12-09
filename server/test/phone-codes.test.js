@@ -45,7 +45,7 @@ test('a person with only a confirmed email is asked for the phone code to sell, 
   const r = await p.post('/api/listings').send(sale).expect(403);
   assert.equal(r.body.code, 'PHONE_REQUIRED');
   assert.equal((await p.post('/api/listings').send(want).expect(403)).body.code, 'PHONE_REQUIRED');
-  assert.equal((await p.post('/api/listings').send({ section: 'housing', title: 'Room in a shared flat' }).expect(403)).body.code, 'KYC_REQUIRED');
+  assert.equal((await p.post('/api/listings').send({ section: 'housing', advertiser: 'owner', title: 'Room in a shared flat' }).expect(403)).body.code, 'KYC_REQUIRED');
   assert.equal((await p.post('/api/listings').send({ section: 'jobs', title: 'Barista' }).expect(403)).body.code, 'KYC_REQUIRED');
 });
 
@@ -70,7 +70,7 @@ test('confirming a phone: text sent, wrong code refused, right code confirms; th
   assert.equal(ad.buyer.idChecked, false);
   const req = (await p.post('/api/listings').send(want).expect(201)).body.listing;
   await p.patch(`/api/listings/${req.id}`).send({ ...want, title: 'Looking for a used PS5 Slim' }).expect(200);
-  assert.equal((await p.post('/api/listings').send({ section: 'housing', title: 'Room in a shared flat' }).expect(403)).body.code, 'KYC_REQUIRED');
+  assert.equal((await p.post('/api/listings').send({ section: 'housing', advertiser: 'owner', title: 'Room in a shared flat' }).expect(403)).body.code, 'KYC_REQUIRED');
   // A public profile, marked as not ID-checked; the number is never shown.
   const member = (await t.request(t.app).get(`/api/members/${p.id}`).expect(200)).body.member;
   assert.equal(member.idChecked, false);

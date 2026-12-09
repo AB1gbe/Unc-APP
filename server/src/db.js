@@ -663,6 +663,13 @@ const MIGRATIONS = [
   ALTER TABLE kyc_submissions ADD COLUMN photos_deleted_at TEXT;
   ALTER TABLE kyc_submissions ADD COLUMN consent_at TEXT;
   `,
+  // 49: who advertises a home (session 107, RERA's advertising rules):
+  // 'owner' or a licensed 'agent', with the agent's RERA licence number
+  // shown on the ad. NULL for ads posted before this.
+  `
+  ALTER TABLE listings ADD COLUMN advertiser TEXT;
+  ALTER TABLE listings ADD COLUMN rera_licence TEXT;
+  `,
 ];
 
 // How many migrations exist = the user_version of an up-to-date database.
