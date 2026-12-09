@@ -1543,4 +1543,5 @@ export default {
   "I have the owner’s approval to advertise this property.": "لديّ موافقة المالك على الإعلان عن هذا العقار.",
   "Job ads may not ask job seekers for any money: no fees for visas, training, uniforms or anything else. Everyone who posts a job must pass the ID check.": "لا يجوز أن تطلب إعلانات الوظائف أي مال من الباحثين عن عمل: لا رسوم للتأشيرة أو التدريب أو الزي أو أي شيء آخر. يجب على كل من ينشر وظيفة اجتياز التحقق من الهوية.",
   "May be an item that is not allowed": "قد يكون غرضًا غير مسموح به",
+  "Photo {n} of {total}: {title}": "الصورة {n} من {total}: {title}",
 };

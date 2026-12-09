@@ -26,9 +26,9 @@
   --surface: #ffffff;
   --surface-2: #eef3f8;
   --text: #121a24;
-  --muted: #64707d;
+  --muted: #5b6672; /* session 107: was #64707d, too light on grey badges (axe) */
   --border: #dfe6ee;
-  --brand: #1877af;
+  --brand: #1672a8; /* session 107: was #1877af, 4.35:1 on --brand-soft (axe) */
   --brand-ink: #ffffff;
   --brand-soft: #e7f4fb;
   --brand-line: #bfe1f4;
@@ -39,9 +39,9 @@
   --ok-soft: #dcfce7;
   /* Warnings are RED (session 87): same as --bad, so 'be careful'
      looks dangerous without reading. */
-  --warn: #d6262a;
+  --warn: #c62025; /* session 107: was #d6262a, 4.4:1 on --warn-soft (axe) */
   --warn-soft: #fdecec;
-  --bad: #d6262a;
+  --bad: #c62025;
   --bad-soft: #fdecec;
   /* Session 89: nearly square everywhere (the owner: "this rounded look
      gives it more of an AI look"). Circles only for profile pictures and
@@ -1156,3 +1156,12 @@ html.side-collapsed .side-logo .logo-word { display: none; }
 /* The "Who is advertising?" group on housing ads (session 107). */
 fieldset.field { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
 fieldset.field legend { font-weight: 600; font-size: .9rem; margin-bottom: .3rem; padding: 0; }
+
+/* Links inside sentences are underlined (session 107, accessibility): a
+   link must not differ from the words around it by colour alone. */
+:where(p, li, dd, td, label, figcaption, .muted, .small, .hint, .cat-label, .accept-terms, .alert) a:not(.btn):not(.chip) { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Keyboard focus is always visible (session 107, accessibility). */
+:where(a, button, summary, [role="radio"], [role="button"], [tabindex]):focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.market-search:focus-within { outline: 3px solid var(--brand); outline-offset: 1px; }

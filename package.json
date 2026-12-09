@@ -27,9 +27,11 @@
     "push": "node scripts/git-helper.mjs push",
     "e2e:ar": "node e2e/arabic.mjs",
     "e2e:devices": "node e2e/devices.mjs",
-    "deploy": "node scripts/cloudflare-deploy.mjs"
+    "deploy": "node scripts/cloudflare-deploy.mjs",
+    "e2e:a11y": "node e2e/a11y.mjs"
   },
   "devDependencies": {
+    "axe-core": "^4.10.3",
     "concurrently": "^10.0.6",
     "playwright": "^1.56.1",
     "wrangler": "^4.160.1"

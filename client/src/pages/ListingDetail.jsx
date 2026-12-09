@@ -40,7 +40,7 @@ export default function ListingDetail() {
       <article className="card">
         {/* Ads lead with one big photo (session 85, like Facebook Marketplace). */}
         {ad && l.images.length > 0 && (
-          <button type="button" className="ad-hero" onClick={() => setViewing(0)} aria-label={t('Photo {n} of {total}', { n: 1, total: l.images.length })}>
+          <button type="button" className="ad-hero" onClick={() => setViewing(0)} aria-label={t('Photo {n} of {total}: {title}', { n: 1, total: l.images.length, title: l.title })}>
             <img src={l.images[0]} alt="" />
           </button>
         )}
@@ -93,8 +93,8 @@ export default function ListingDetail() {
         {l.images.length > (ad ? 1 : 0) && (
           <div className="gallery">
             {l.images.map((src, i) => (ad && i === 0 ? null :
-              <button type="button" key={src} onClick={() => setViewing(i)} aria-label={t('Photo {n} of {total}', { n: i + 1, total: l.images.length })}>
-                <img src={src} alt={t('Reference photo')} loading="lazy" />
+              <button type="button" key={src} onClick={() => setViewing(i)} aria-label={t('Photo {n} of {total}: {title}', { n: i + 1, total: l.images.length, title: l.title })}>
+                <img src={src} alt="" loading="lazy" />
               </button>
             ))}
           </div>
