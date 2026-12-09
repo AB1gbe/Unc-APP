@@ -11,7 +11,7 @@ import { applyMeta, esc } from '../../../shared/page-meta.js';
 const TEXT = {
   en: {
     site: 'Unc — Buy, sell and connect near you',
-    about: 'Buy, sell, rent and find jobs in Bahrain. Post what you need and ID-checked shops send offers. Private chat and scam checks.',
+    about: 'Buy, sell, rent and find jobs in Bahrain. Post what you need and ID-checked shops can send you offers. Private chat and scam checks.',
     cta: {
       wanted: 'Have one? Make an offer on Unc.',
       forsale: 'For sale on Unc. Ask the seller in a private chat.',
@@ -22,7 +22,7 @@ const TEXT = {
   },
   ar: {
     site: 'Unc — اشترِ وبِع وتواصل من حولك',
-    about: 'اشترِ وبِع واستأجر وابحث عن عمل في البحرين. انشر ما تحتاجه وترسل لك المحلات الموثّقة عروضها. محادثة خاصة وفحص للاحتيال.',
+    about: 'اشترِ وبِع واستأجر وابحث عن عمل في البحرين. انشر ما تحتاجه ويمكن للمحلات الموثّقة أن ترسل لك عروضها. محادثة خاصة وفحص للاحتيال.',
     cta: {
       wanted: 'لديك واحد؟ قدّم عرضك على Unc.',
       forsale: 'للبيع على Unc. اسأل البائع في محادثة خاصة.',

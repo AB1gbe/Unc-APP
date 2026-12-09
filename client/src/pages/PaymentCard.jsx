@@ -43,7 +43,7 @@ export default function PaymentCard() {
   return (
     <form className="narrow card" onSubmit={submit} autoComplete="on">
       <h1>{user.hasCard ? t('Replace your payment card') : t('Add a payment card')}</h1>
-      <p className="muted">{t('Every member adds a card, so people who break the rules can be held to them. Nothing is charged now.')}</p>
+      <p className="muted">{t('Businesses pay for ads with this card. Nothing is charged now.')}</p>
       <p className="alert info small">{t('Showcase mode: no real card is checked or charged. Try 4242 4242 4242 4242, any future date and any 3 digits. 4000 0000 0000 0002 shows a declined card.')}</p>
       <ErrorBox error={error} />
       <div className="field">

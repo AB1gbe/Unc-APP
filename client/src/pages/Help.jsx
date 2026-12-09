@@ -10,25 +10,27 @@ import { ErrorBox } from '../components/ui.jsx';
 import { useApi } from '../hooks.js';
 import { t } from '../i18n.jsx';
 import { art } from '../art.js';
+import { FEATURES } from '../features.js';
 
 const FAQ = () => [
   ['start', t('Getting started'), [
     [t('What is Unc?'), t('Unc turns shopping around: you post what you need, and verified shops and sellers in Bahrain come to you with offers. You choose the best one.')],
-    [t('Why do I need to verify my identity?'), t('So everyone you deal with is a real, checked person or shop. You need it to post requests and make offers; browsing is open to all.')],
-    [t('How long does verification take?'), t('Usually within a day. You get a notification when it is done. Clear photos of your ID and a selfie in good light make it faster.')],
+    [t('Why do I need to verify my identity?'), t('So people know you are real. You need it to make offers on requests, to post housing and job ads, and to post as a business. People selling their own things can confirm their phone number instead. Browsing is open to all.')],
+    [t('How long does verification take?'), t('We aim to check within a day. You get a notification when it is done. Clear photos of your ID and a selfie in good light make it faster.')],
   ]],
   ['offers', t('Offers and deals'), [
-    [t('How do sellers contact me?'), t('Only about a request you posted, inside that request’s chat. Nobody can message you out of nowhere.')],
+    [t('How do sellers contact me?'), t('Only inside the chat of an ad or request you posted. Nobody can message you out of nowhere.')],
     [t('How do I choose an offer?'), t('Open your request and use Compare offers to see prices, ratings and reply times side by side. Then accept the one you like in its chat.')],
-    [t('Why are phone numbers hidden in chat?'), t('Until a price is agreed, Unc hides phone numbers and links so deals stay safe and on record. After you agree, you can arrange the hand-over.')],
+    [t('Why are phone numbers hidden in chat?'), t('Until a price is agreed, Unc hides phone numbers and links so deals stay on record. After you agree, you can arrange the hand-over.')],
   ]],
   ['safety', t('Safety'), [
-    [t('Something feels wrong. What do I do?'), t('Use ⚑ Report on the request or in the chat, and Block if you want no more contact. The Unc team reviews every report.')],
+    [t('Something feels wrong. What do I do?'), t('Use ⚑ Report on the ad, the request or in the chat, and Block if you want no more contact. Reports go to the Unc team. If you lost money, also report it to the police.')],
     [t('Should I pay before I see the item?'), t('Meet in a public place and check the item first, or use a plan agreed on Unc. Never send money to someone who pushes you to leave the app.')],
   ]],
-  ['payments', t('Payments and paying in parts'), [
-    [t('Why does Unc ask for a card?'), t('A card on file keeps fake accounts out. In this preview no money is taken.')],
-    [t('Can I pay in parts?'), t('Yes, if the seller agrees: propose a plan in the chat after a price is agreed. Unc keeps the record and reminds you of each part.')],
+  ['payments', t('Payments'), [
+    [t('Do I pay Unc anything?'), t('People never pay Unc. Businesses pay for their ads with a card; during the launch period ads are free. Unc does not take payments between buyers and sellers.')],
+    // Paying in parts is switched off (ADR-081) and may need a Central Bank licence (session 106 research).
+    ...(FEATURES.installments ? [[t('Can I pay in parts?'), t('Yes, if the seller agrees: propose a plan in the chat after a price is agreed. Unc keeps the record and reminds you of each part.')]] : []),
   ]],
   ['account', t('Account and data'), [
     [t('How do I change my password?'), t('Go to Account. You can change your password there, or use “Forgot password?” on the sign-in page.')],

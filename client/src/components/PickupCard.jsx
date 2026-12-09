@@ -49,7 +49,7 @@ export default function PickupCard({ convId, category, price, currency }) {
         <div className="big-deal" role="note">
           <b>{t('Big deal: {price}', { price: money(price, currency) })}</b>
           <ul>
-            <li>{t('Meet at a bank, a mall service desk or a police station’s safe meeting spot.')}</li>
+            <li>{t('Meet in a busy public place, such as a mall, in daylight.')}</li>
             <li>{t('Check ID and papers (receipt, warranty, ownership) before paying.')}</li>
             <li>{t('Pay in a way that leaves a record, not cash in a car park.')}</li>
             <li>{t('Bring someone with you if you can.')}</li>

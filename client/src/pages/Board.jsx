@@ -80,7 +80,7 @@ export default function Board() {
         <Icon name="shop" size="1.6em" />
         <span className="ask-shops-text">
           <b>{t('Looking for something?')}</b>
-          <span>{t('Post it once. Verified shops near you send offers.')}</span>
+          <span>{t('Post it once. Verified shops can send you offers.')}</span>
         </span>
         <span className="btn ok sm">{t('Post what you need')}</span>
       </Link>
@@ -123,8 +123,8 @@ export default function Board() {
 
       <div className="safety-strip">
         <div><Icon name="admin" /> <b>{t('Checked posters')}</b><span className="muted small">{t('Shops, landlords and employers pass an ID check; people selling their own things confirm their phone.')}</span></div>
-        <div><Icon name="chat" /> <b>{t('Private chat only')}</b><span className="muted small">{t('Numbers and emails stay hidden; you talk inside the ad.')}</span></div>
-        <div><Icon name="warning" /> <b>{t('Scam checks')}</b><span className="muted small">{t('Ads asking for money up front are blocked; doubtful ones are checked by a person.')}</span></div>
+        <div><Icon name="chat" /> <b>{t('Private chat only')}</b><span className="muted small">{t('Numbers and emails are hidden until a price is agreed; you talk inside the ad.')}</span></div>
+        <div><Icon name="warning" /> <b>{t('Scam checks')}</b><span className="muted small">{t('Automatic checks refuse ads that ask for money up front; doubtful ones wait for a person to check them.')}</span></div>
       </div>
       <ShopsPreview />
     </>
