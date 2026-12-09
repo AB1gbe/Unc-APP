@@ -18,7 +18,9 @@ const ADMIN = [process.env.ADMIN_EMAIL || 'admin@unc.local', process.env.ADMIN_P
 // Latin text that is SUPPOSED to appear on Arabic pages.
 const ALLOWED = new Set(['Unc', 'unc', 'un', 'c', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'PDF', 'JPG', 'PNG', 'WEBP', 'English', 'iPhone', 'GB']);
 
-const browser = await chromium.launch();
+// CHROMIUM_PATH: use a browser installed elsewhere when Playwright's own
+// version isn't there (e.g. a cloud machine with a newer build; session 107).
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const problems = [];
 const img = `${OUT}/ar-fake-id.png`;
 { const p = await browser.newPage(); await p.setContent('<div style="width:300px;height:200px;background:#cde">ID</div>'); await p.locator('div').screenshot({ path: img }); await p.close(); }
@@ -84,6 +86,7 @@ async function onboard(p, { name, email, business, idNumber }) {
   await p.selectOption('#idType', 'national_id'); await p.fill('#idNumber', idNumber);
   if (business) { await p.fill('#businessName', name + ' ذ.م.م'); await p.fill('#businessRegNumber', '12345-1'); await p.setInputFiles('#businessDoc', img); }
   await p.setInputFiles('#docFront', img); await p.setInputFiles('#docBack', img); await p.setInputFiles('#selfie', img);
+  await p.check('#kycConsent'); // agree to the ID check (session 107)
   await check(p, business ? 'kyc-form-business' : 'kyc-form');
   await p.click('form button.btn.block');
   await p.waitForSelector('.card .badge.warn');

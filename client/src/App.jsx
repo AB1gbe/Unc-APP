@@ -27,6 +27,7 @@ const Notifications = lazy(() => import('./pages/Notifications.jsx'));
 const Alerts = lazy(() => import('./pages/Alerts.jsx'));
 const Demand = lazy(() => import('./pages/Demand.jsx'));
 const Terms = lazy(() => import('./pages/Terms.jsx'));
+const Credits = lazy(() => import('./pages/Credits.jsx'));
 const PaymentCard = lazy(() => import('./pages/PaymentCard.jsx'));
 const Orders = lazy(() => import('./pages/Orders.jsx'));
 const Wallet = lazy(() => import('./pages/Wallet.jsx'));
@@ -66,7 +67,11 @@ export default function App() {
         <Route path="notifications" element={<RequireAuth><Notifications /></RequireAuth>} />
         <Route path="alerts" element={<RequireAuth><Alerts /></RequireAuth>} />
         <Route path="demand" element={<RequireAuth><Demand /></RequireAuth>} />
-        <Route path="terms" element={<Terms />} />
+        <Route path="terms" element={<Terms page="terms" />} />
+        <Route path="privacy" element={<Terms page="privacy" />} />
+        <Route path="cookies" element={<Terms page="cookies" />} />
+        <Route path="refunds" element={<Terms page="refunds" />} />
+        <Route path="credits" element={<Credits />} />
         <Route path="help" element={<Help />} />
         <Route path="categories" element={<Categories />} />
         <Route path="shops" element={<Shops />} />

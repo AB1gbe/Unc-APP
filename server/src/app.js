@@ -105,7 +105,9 @@ export function createApp(db) {
   });
   app.get('/api/meta', (_req, res) => res.json({ categories: CATEGORIES, currencies: CURRENCIES, sections: { housing: HOUSING_CATEGORIES, jobs: JOB_CATEGORIES, forsale: CATEGORIES }, jobTypes: JOB_TYPES,
     // The colour switcher (session 105): test site and development only.
-    colourSwitcher: config.testSite || !config.isProd }));
+    colourSwitcher: config.testSite || !config.isProd,
+    // Company details for the footer and legal pages (session 107).
+    business: config.business, testSite: config.testSite }));
   app.use('/api/auth', authRoutes(db));
   app.use('/api/kyc', kycRoutes(db));
   app.use('/api/listings', listingRoutes(db));

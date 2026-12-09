@@ -1,62 +1,71 @@
-// The Terms (session 40). A DRAFT written in plain words: a lawyer in
-// Bahrain must review it before Unc launches. Changing what members agree
-// to? Also raise TERMS_VERSION in server/src/lib/terms.js so everyone is
-// asked again.
+// The legal pages (session 40; rewritten in session 107, ADR-085): Terms,
+// Privacy, Cookies and Refunds share this page. The words are in
+// client/src/legal/content.js. A DRAFT: a lawyer in Bahrain must review them
+// before Unc launches. Changing what members agree to? Also raise
+// TERMS_VERSION in server/src/lib/terms.js so everyone is asked again.
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
-import { t } from '../i18n.jsx';
+import { useMeta } from '../hooks.js';
+import { formatDate, t } from '../i18n.jsx';
+import { toDate } from '../api.js';
 import TermsAccept from '../components/TermsAccept.jsx';
+import { COOKIES, LEGAL_UPDATED, PRIVACY, REFUNDS, TERMS } from '../legal/content.js';
 
-const SECTIONS = () => [
-  [t('1. What Unc is'), [
-    t('Unc is a place where buyers post what they are looking for and verified sellers (shops and people) answer with offers. Unc is not the seller of any item and is not a party to the deal between members, except where these Terms say so.'),
-  ]],
-  [t('2. Your account'), [
-    t('One person or business, one account. You must give your real identity for the identity check, keep your password safe, and be at least 18.'),
-    t('Unc may ask for a payment card when you join. The card is checked and kept by our payment company; Unc never sees or stores your full card number.'),
-  ]],
-  [t('3. Talking only about a request'), [
-    t('Members contact each other only inside a request’s conversation. Do not put phone numbers, emails, links or social media names on your profile or shop page.'),
-    t('Until a price is agreed, contact details in chats are hidden. Please keep talking on Unc until then.'),
-  ]],
-  [t('4. Deals agreed on Unc are finished on Unc'), [
-    t('When a price is accepted in an Unc chat, both members agree to complete that deal through Unc: keep the arrangements in the chat, mark the request as found when it is done, and use Unc’s payment options when they are offered.'),
-    t('Moving a deal that was agreed on Unc to another app or to cash in order to avoid Unc, its rules or its fees is not allowed. If this happens, Unc may warn you, remove badges, limit or close your account, and, when Unc charges fees, charge the fee that would have applied.'),
-    t('Deals finished outside Unc get no rating, no deal record, and no help from the Unc team if something goes wrong.'),
-  ]],
-  [t('5. Paying in parts'), [
-    t('A buyer and a seller may agree a plan to pay in parts. The plan is an agreement between the two of them: Unc records it, reminds the buyer and shows each payment, but Unc does not lend money. Missing payments is a breach of these Terms and may be reported.'),
-    t('Later, Unc may offer paying in parts through a licensed partner, with that partner’s own terms.'),
-  ]],
-  [t('6. Safety and honesty'), [
-    t('Offers must be real and describe the item honestly, including its condition, warranty and returns. No stolen, fake or illegal items, and no asking for money before the buyer has seen the item.'),
-    t('You can block a member, report a request or chat, and tell us when something went wrong with a deal. Our team may read a reported chat.'),
-  ]],
-  [t('7. Ratings'), [
-    t('Ratings must be honest and only about the deal. Ratings come only from deals marked on Unc.'),
-  ]],
-  [t('8. Your data'), [
-    t('You can download your data and delete your account at any time from your Account page. Identity documents are deleted with your account.'),
-  ]],
-  [t('9. Changes'), [
-    t('If these Terms change in an important way, we will ask you to agree again before you post, offer or answer.'),
-  ]],
-];
+export const LEGAL_PAGES = {
+  terms: { path: '/terms', title: () => t('Terms of use'), sections: TERMS },
+  privacy: { path: '/privacy', title: () => t('Privacy policy'), sections: PRIVACY },
+  cookies: { path: '/cookies', title: () => t('Cookie policy'), sections: COOKIES },
+  refunds: { path: '/refunds', title: () => t('Refund policy'), sections: REFUNDS },
+};
 
-export default function Terms() {
-  const { user } = useAuth();
+// The company behind Unc, from the BUSINESS_* settings. Never made up:
+// until the CR is issued the page says so.
+export function BusinessDetails() {
+  const { business } = useMeta();
+  if (!business?.name) {
+    return (
+      <p className="muted">
+        {t('Unc is not yet a registered company. Its company name, CR number and address will be shown here once the Commercial Registration is issued.')}{' '}
+        <Link to="/help">{t('Contact us through the Get help page.')}</Link>
+      </p>
+    );
+  }
   return (
-    <article className="narrow card terms">
-      <h1>{t('Terms of use')}</h1>
-      <p className="alert warn">{t('Draft: these Terms must be reviewed by a lawyer in Bahrain before Unc launches.')}</p>
-      {SECTIONS().map(([title, paras]) => (
+    <dl className="business-details">
+      <dt>{t('Company')}</dt><dd><bdi>{business.name}</bdi></dd>
+      {business.cr && <><dt>{t('CR number')}</dt><dd className="ltr">{business.cr}</dd></>}
+      {business.address && <><dt>{t('Address')}</dt><dd><bdi>{business.address}</bdi></dd></>}
+      <dt>{t('Contact')}</dt>
+      <dd>{business.email ? <a href={`mailto:${business.email}`} className="ltr">{business.email}</a> : <Link to="/help">{t('Get help')}</Link>}</dd>
+    </dl>
+  );
+}
+
+export default function Legal({ page = 'terms' }) {
+  const { user } = useAuth();
+  const info = LEGAL_PAGES[page];
+  return (
+    <article className="narrow card terms legal">
+      <h1>{info.title()}</h1>
+      <p className="muted small">{t('Last updated {date}', { date: formatDate(toDate(LEGAL_UPDATED), { day: 'numeric', month: 'long', year: 'numeric' }) })}</p>
+      <p className="alert warn">{t('Draft: a lawyer in Bahrain must review this page before Unc launches.')}</p>
+      <nav className="legal-links" aria-label={t('Legal pages')}>
+        {Object.entries(LEGAL_PAGES).map(([k, p]) => (k === page
+          ? <b key={k} aria-current="page">{p.title()}</b>
+          : <Link key={k} to={p.path}>{p.title()}</Link>))}
+      </nav>
+      {info.sections().map(([title, paras]) => (
         <section key={title}>
           <h2>{title}</h2>
           {paras.map((p) => <p key={p}>{p}</p>)}
         </section>
       ))}
-      {user && !user.termsAccepted && <TermsAccept />}
-      {!user && <p><Link className="btn" to="/register">{t('Create account')}</Link></p>}
+      <section>
+        <h2>{t('Company details and contact')}</h2>
+        <BusinessDetails />
+      </section>
+      {page === 'terms' && user && !user.termsAccepted && <TermsAccept />}
+      {page === 'terms' && !user && <p><Link className="btn" to="/register">{t('Create account')}</Link></p>}
     </article>
   );
 }

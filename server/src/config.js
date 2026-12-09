@@ -63,6 +63,15 @@ export const config = {
   // brute-forced back into ID numbers.
   pepper: process.env.SECRET_PEPPER || 'dev-only-pepper-change-me',
   sessionDays: 14,
+  // The company behind Unc (session 107): shown in the footer and on the
+  // legal pages. Set these once the CR is issued; when empty the site says
+  // so instead of showing made-up details.
+  business: {
+    name: process.env.BUSINESS_NAME || null,
+    cr: process.env.BUSINESS_CR || null,
+    address: process.env.BUSINESS_ADDRESS || null,
+    email: process.env.BUSINESS_EMAIL || null,
+  },
   adminEmail: (process.env.ADMIN_EMAIL || 'admin@unc.local').toLowerCase(),
   adminPassword: process.env.ADMIN_PASSWORD || 'ChangeMe123!',
   kycProvider: process.env.KYC_PROVIDER || 'manual',

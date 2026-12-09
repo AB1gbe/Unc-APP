@@ -13,6 +13,8 @@ import Icon from './Icon.jsx';
 import DeletePending from './DeletePending.jsx';
 import TermsAccept from './TermsAccept.jsx';
 import ColourSwitcher from './ColourSwitcher.jsx';
+import SiteFooter from './SiteFooter.jsx';
+import CookieNotice from './CookieNotice.jsx';
 
 
 export default function Layout() {
@@ -93,10 +95,12 @@ export default function Layout() {
       {user?.deleteAt && (
         <div className="container" style={{ paddingBottom: 0 }}><DeletePending banner /></div>
       )}
+      <div className="container" style={{ paddingBottom: 0 }}><CookieNotice /></div>
       <main className="container with-tabbar">
         <Suspense fallback={<Loading />}>
           <Outlet />
         </Suspense>
+        <SiteFooter />
       </main>
       <TabBar unread={unread} loggedIn={loggedIn} />
       <Celebrations />

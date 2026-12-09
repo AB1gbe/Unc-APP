@@ -15,10 +15,12 @@ const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'screenshots
 fs.mkdirSync(OUT, { recursive: true });
 const BASE = process.env.BASE_URL || 'http://localhost:4000';
 const SIZES = [[360, 740, 'android', true], [390, 844, 'iphone', true], [768, 1024, 'ipad', true], [1024, 768, 'laptop', false], [1440, 900, 'desktop', false]];
-const PAGES = ['/', '/browse', '/my-requests', '/messages', '/account', '/requests/new', '/notifications', '/alerts', '/demand', '/terms', '/orders', '/wallet', '/invite', '/help', '/categories', '/shops', '/housing', '/jobs', '/for-sale', '/me', '/requests/new?section=housing', '/requests/new?section=forsale', '/team'];
+const PAGES = ['/', '/browse', '/my-requests', '/messages', '/account', '/requests/new', '/notifications', '/alerts', '/demand', '/terms', '/privacy', '/cookies', '/refunds', '/credits', '/orders', '/wallet', '/invite', '/help', '/categories', '/shops', '/housing', '/jobs', '/for-sale', '/me', '/requests/new?section=housing', '/requests/new?section=forsale', '/team'];
 const problems = [];
 
-const browser = await chromium.launch();
+// CHROMIUM_PATH: use a browser installed elsewhere when Playwright's own
+// version isn't there (e.g. a cloud machine with a newer build; session 107).
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const login = await (await browser.newContext()).newPage();
 await login.goto(BASE + '/login');
 await login.fill('#email', 'buyer@demo.local'); await login.fill('#password', 'Password123');

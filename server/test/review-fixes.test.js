@@ -18,6 +18,7 @@ test('parallel KYC uploads create only one pending submission', async () => {
   // like a retry on a slow phone connection.
   const big = Buffer.concat([PNG, Buffer.alloc(3 * 1024 * 1024)]);
   const upload = () => u.post('/api/kyc')
+    .field('consent', 'yes')
     .field('legalName', 'Test Person').field('dateOfBirth', '1990-05-01').field('country', 'US')
     .field('idType', 'passport').field('idNumber', 'PAR-1234')
     .attach('docFront', big, 'f.png').attach('selfie', big, 's.png');

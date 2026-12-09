@@ -69,7 +69,7 @@ export default function Register() {
         </div>
         <label className="toggle-row terms-check">
           <input id="acceptTerms" type="checkbox" required checked={form.acceptTerms} onChange={(e) => setForm({ ...form, acceptTerms: e.target.checked })} />
-          <span>{tj('I agree to the {terms}, including that deals agreed on Unc are finished on Unc.', { terms: <Link to="/terms" target="_blank">{t('Terms of use')}</Link> })}</span>
+          <span>{tj('I am 18 or over and agree to the {terms}. I have read the {privacy}.', { terms: <Link to="/terms" target="_blank">{t('Terms of use')}</Link>, privacy: <Link to="/privacy" target="_blank">{t('Privacy policy')}</Link> })}</span>
         </label>
         <button className="btn block" disabled={busy}>{busy ? t('Creating…') : t('Create account')}</button>
       </form>

@@ -50,7 +50,7 @@ export async function setup() {
 
   // businessDoc: also attach the business registration document.
   function kyc(agent, overrides = {}, { businessDoc = false } = {}) {
-    const f = { legalName: 'Test Person', dateOfBirth: '1990-05-01', country: 'US', idType: 'national_id', idNumber: 'X1234567', ...overrides };
+    const f = { consent: 'yes', legalName: 'Test Person', dateOfBirth: '1990-05-01', country: 'US', idType: 'national_id', idNumber: 'X1234567', ...overrides };
     let req = agent.post('/api/kyc');
     for (const [k, v] of Object.entries(f)) req = req.field(k, v);
     req = req.attach('docFront', PNG, 'f.png').attach('docBack', PNG, 'b.png').attach('selfie', PNG, 's.png');

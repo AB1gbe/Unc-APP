@@ -57,6 +57,7 @@ export default function KycReview() {
             </tbody>
           </table>
           <h2 style={{ marginTop: '1rem' }}>{t('Documents')}</h2>
+          {k.photos_deleted_at && <p className="muted small">{t('The ID photos and selfie were deleted 30 days after the decision (privacy rule).')}</p>}
           <div className="doc-grid">
             {[['docFront', t('Front of ID')], ['docBack', t('Back of ID')], ['selfie', t('Selfie')], ['businessDoc', t('Business registration document')]].map(([f, label]) => k.files[f] && (
               <figure key={f}>

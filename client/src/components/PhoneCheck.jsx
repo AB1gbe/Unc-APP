@@ -25,7 +25,7 @@ export default function PhoneCheck() {
   return (
     <div className="phone-check">
       <h2>{t('Confirm your mobile number')}</h2>
-      <p className="muted">{t('To sell your own things or ask for something, confirm a Bahrain mobile number. We text you a 6-digit code. Your number is never shown to anyone.')}</p>
+      <p className="muted">{t('To sell your own things or ask for something, confirm a Bahrain mobile number. We text you a 6-digit code. We use your number only to confirm it and to stop one person opening many accounts; other members never see it.')}</p>
       <ErrorBox error={error} />
       {!sent ? (
         <form onSubmit={send}>

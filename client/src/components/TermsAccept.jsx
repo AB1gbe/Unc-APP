@@ -24,7 +24,7 @@ export default function TermsAccept({ banner = false }) {
   return (
     <div className={banner ? 'terms-banner' : 'terms-accept'} role="status">
       <ErrorBox error={error} />
-      <span>{tj('We have new {terms}, including: deals agreed on Unc are finished on Unc. Please read and accept them to keep posting and making offers.', { terms: <Link to="/terms">{t('Terms of use')}</Link> })}</span>
+      <span>{tj('We have updated our {terms} and {privacy}. Please read them and agree to keep posting, answering and making offers.', { terms: <Link to="/terms">{t('Terms of use')}</Link>, privacy: <Link to="/privacy">{t('Privacy policy')}</Link> })}</span>
       <button type="button" className="btn sm" onClick={accept} disabled={busy}>{t('I agree')}</button>
     </div>
   );

@@ -5,6 +5,7 @@ import { createApp } from '../server/src/app.js';
 import { ensureAdmin, seedDemo } from '../server/src/seed.js';
 import { runExpiry } from '../server/src/lib/expiry.js';
 import { runDeletions } from '../server/src/lib/deletion.js';
+import { purgeKycPhotos } from '../server/src/kyc/index.js';
 import { askDidYouGetIt } from '../server/src/lib/notify.js';
 import { runInstallmentReminders } from '../server/src/lib/installments.js';
 import fs from 'node:fs';
@@ -54,6 +55,6 @@ export async function start(env) {
   const handler = httpServerHandler({ port: PORT });
   return {
     handle: (request) => handler.fetch(request),
-    hourly: () => { cleanupExpired(db); runExpiry(db); runDeletions(db); askDidYouGetIt(db); runInstallmentReminders(db); },
+    hourly: () => { cleanupExpired(db); runExpiry(db); runDeletions(db); purgeKycPhotos(db); askDidYouGetIt(db); runInstallmentReminders(db); },
   };
 }

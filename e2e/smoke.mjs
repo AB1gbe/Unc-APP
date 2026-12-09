@@ -13,7 +13,9 @@ const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'screenshots
 fs.mkdirSync(OUT, { recursive: true });
 const BASE = process.env.BASE_URL || 'http://localhost:4000';
 const shot = (p, n) => p.screenshot({ path: `${OUT}/${n}.png`, fullPage: true });
-const browser = await chromium.launch();
+// CHROMIUM_PATH: use a browser installed elsewhere when Playwright's own
+// version isn't there (e.g. a cloud machine with a newer build; session 107).
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const img = `${OUT}/fake-id.png`;
 // Test images: only the element is captured (not the whole white page).
 { const p = await browser.newPage(); await p.setContent('<div style="width:300px;height:200px;background:#cde">ID CARD</div>'); await p.locator('div').screenshot({ path: img }); await p.close(); }
@@ -48,6 +50,7 @@ async function onboard(name, email, type) {
   await p.selectOption('#idType', 'national_id'); await p.fill('#idNumber', 'ID' + Math.floor(Math.random() * 1e9));
   if (type === 'business') { await p.fill('#businessName', name + ' LLC'); await p.fill('#businessRegNumber', '23456-1'); await p.setInputFiles('#businessDoc', img); }
   await p.setInputFiles('#docFront', img); await p.setInputFiles('#docBack', img); await p.setInputFiles('#selfie', img);
+  await p.check('#kycConsent'); // agree to the ID check (session 107)
   await shot(p, `03-kyc-form-${type}`);
   await p.click('button:has-text("Submit for verification")');
   await p.waitForSelector('text=We\'re checking your documents');
@@ -474,7 +477,15 @@ await buyer.waitForSelector('.delete-banner', { state: 'detached' });
 
 // The Terms page (session 40), and the reminder next to Accept was shown earlier.
 await buyer.goto(BASE + '/terms');
-await buyer.waitForSelector('h2:has-text("Deals agreed on Unc are finished on Unc")');
+await buyer.waitForSelector('h2:has-text("6. Deals between members")');
+// The other legal pages and the footer (session 107).
+for (const [path, heading] of [['/privacy', 'Storage outside Bahrain'], ['/cookies', 'What we do not use'], ['/refunds', 'Business ad fees']]) {
+  await buyer.goto(BASE + path);
+  await buyer.waitForSelector(`h2:has-text("${heading}")`);
+}
+await buyer.waitForSelector('.site-footer a:has-text("Privacy policy")');
+await buyer.goto(BASE + '/credits');
+await buyer.waitForSelector('.credit-list li');
 await shot(buyer, '44-terms');
 
 // Get Help (session 60): the buyer asks the Unc team, the admin answers,

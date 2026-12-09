@@ -1134,3 +1134,22 @@ html.side-collapsed .side-logo .logo-word { display: none; }
 .palette-dots { display: inline-flex; gap: 2px; flex: 0 0 auto; }
 .palette-dots i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .15); display: block; }
 @media print { .palette-switch { display: none; } }
+
+/* Footer and legal pages (session 107). */
+.site-footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-bottom: .5rem; }
+.site-footer nav a { color: var(--muted); text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer nav a:hover { color: var(--brand); }
+.site-footer p { margin: 0; }
+/* Room below so the test-site Colours button never covers the last line. */
+.site-footer { padding-bottom: 4rem; }
+.legal-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0 0 1rem; font-size: .9rem; }
+.legal-links a, .legal-links b { display: inline-flex; align-items: center; min-height: 44px; }
+.business-details { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; }
+.business-details dt { font-weight: 600; }
+.business-details dd { margin: 0; }
+.credit-list { padding-inline-start: 1.1rem; }
+.credit-list li { margin: .35rem 0; }
+.cookie-notice { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; padding: .6rem .85rem; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); font-size: .88rem; }
+.cookie-notice p { margin: 0; flex: 1 1 16rem; }
+.cookie-notice .btn { min-height: 44px; }

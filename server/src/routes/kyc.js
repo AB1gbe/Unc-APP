@@ -81,6 +81,10 @@ export function kycRoutes(db) {
       if (!f) throw new HttpError(400, `Please upload ${field}.`, { field });
       return f;
     };
+    // The member must agree to the ID check (session 107; data protection law).
+    if (req.body?.consent !== 'yes' && req.body?.consent !== true) {
+      throw new HttpError(400, 'Please agree to the identity check first.', { field: 'consent' });
+    }
     const front = need('docFront');
     const selfie = need('selfie');
     // Passports have one photo page; other IDs need both sides.
@@ -123,8 +127,8 @@ export function kycRoutes(db) {
         const info = db.prepare(`
           INSERT INTO kyc_submissions
             (user_id, provider, legal_name, date_of_birth, country, id_type, id_number_last4, id_number_hash,
-             business_name, business_reg_number, doc_front, doc_back, selfie, business_doc)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             business_name, business_reg_number, doc_front, doc_back, selfie, business_doc, consent_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
         `).run(user.id, provider.name, legalName, dateOfBirth, country, idType, idNumber.slice(-4), idHash,
           businessName, businessRegNumber, frontName, backName, selfieName, bizName);
         audit(db, user.id, 'kyc.submitted', `kyc_submission:${info.lastInsertRowid}`);

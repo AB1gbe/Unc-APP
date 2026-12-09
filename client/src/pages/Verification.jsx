@@ -82,13 +82,13 @@ export default function Verification() {
               <div>{t('Please try again with clear photos.')}</div>
             </div>
           )}
-          <p className="muted">{t("To keep everyone safe, every member who posts or makes offers is verified. You'll need:")}</p>
+          <p className="muted">{t("The ID check lets you make offers on requests, post housing and job ads, and post as a business. You'll need:")}</p>
           <ul>
             <li>{t("A government photo ID (passport, national ID or driver's license)")}</li>
             <li>{t('A selfie, taken now, with your face clearly visible')}</li>
             {user.accountType === 'business' && <li>{t('A business registration document (photo or PDF)')}</li>}
           </ul>
-          <p className="muted small">{t('Your documents are only visible to our verification team and are never shown to other members. We store only the last 4 characters of your ID number.')}</p>
+          <p className="muted small">{t('Only our checking team sees your ID photos and selfie; other members never do. We delete the photos 30 days after the decision. We keep the result, the last 4 characters of your ID number and a one-way code that stops one ID opening two accounts.')}</p>
           <button className="btn block" onClick={() => setShowForm(true)}>{t('Start verification')}</button>
         </div>
       )}
@@ -124,6 +124,7 @@ function FileField({ name, label, hint, accept = 'image/jpeg,image/png,image/web
 
 function KycForm({ isBusiness, onDone }) {
   const [form, setForm] = useState({ legalName: '', dateOfBirth: '', country: '', idType: 'passport', idNumber: '', businessName: '', businessRegNumber: '' });
+  const [consent, setConsent] = useState(false);
   const [files, setFiles] = useState({});
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -137,6 +138,7 @@ function KycForm({ isBusiness, onDone }) {
     setError(null);
     const fd = new FormData();
     Object.entries(form).forEach(([k, v]) => v && fd.append(k, v));
+    if (consent) fd.append('consent', 'yes');
     Object.entries(files).forEach(([k, f]) => f && (k !== 'docBack' || needsBack) && fd.append(k, f));
     try {
       const { user } = await api('/kyc', { method: 'POST', form: fd });
@@ -207,6 +209,11 @@ function KycForm({ isBusiness, onDone }) {
       {isBusiness && (
         <FileField name="businessDoc" label={t('CR certificate (from Sijilat)')} accept="image/jpeg,image/png,image/webp,application/pdf" hint={t('Photo or PDF.')} required onChange={setFile} />
       )}
+      {/* Consent to the ID check (session 107; data protection law). */}
+      <label className="toggle-row terms-check">
+        <input id="kycConsent" type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+        <span>{tj('I agree that Unc checks my ID photos and selfie to confirm who I am, and keeps them as explained in the {privacy}.', { privacy: <Link to="/privacy" target="_blank">{t('Privacy policy')}</Link> })}</span>
+      </label>
       <button className="btn block" disabled={busy}>{busy ? t('Uploading…') : t('Submit for verification')}</button>
     </form>
   );

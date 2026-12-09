@@ -41,6 +41,7 @@ const AR = {
   'Please log in first.': 'يُرجى تسجيل الدخول أولًا.',
   'This account has been suspended.': 'تم إيقاف هذا الحساب.',
   'Please verify your email address first.': 'يُرجى تأكيد بريدك الإلكتروني أولًا.',
+  'Please agree to the identity check first.': 'يُرجى الموافقة على التحقق من الهوية أولًا.',
   // Phone codes (session 102)
   'Please confirm your mobile number first.': 'يُرجى تأكيد رقم هاتفك المحمول أولًا.',
   'Phone codes are not available yet. Please use the ID check.': 'رموز الهاتف غير متاحة بعد. يُرجى استخدام التحقق من الهوية.',

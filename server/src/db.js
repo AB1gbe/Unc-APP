@@ -655,6 +655,14 @@ const MIGRATIONS = [
      AND vendor_id IN (SELECT id FROM users WHERE email LIKE '%@demo.local');
   UPDATE users SET avatar = NULL WHERE email LIKE '%@demo.local';
   `,
+  // 48: keep ID photos only as long as needed (session 107, ADR-085). The
+  // ID card photos and the selfie are deleted 30 days after the decision
+  // (KYC_PHOTO_DAYS); the result, the last 4 characters and the one-way
+  // duplicate check stay. consent_at = when the member agreed to the check.
+  `
+  ALTER TABLE kyc_submissions ADD COLUMN photos_deleted_at TEXT;
+  ALTER TABLE kyc_submissions ADD COLUMN consent_at TEXT;
+  `,
 ];
 
 // How many migrations exist = the user_version of an up-to-date database.
