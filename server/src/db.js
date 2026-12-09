@@ -643,6 +643,18 @@ const MIGRATIONS = [
     first_sent_at TEXT NOT NULL
   );
   `,
+  // 47: no fake reviews or borrowed faces (session 107). The demo data had
+  // a made-up deal with 5-star ratings and a "found it" story between
+  // made-up members, and real people's photos as their profile pictures.
+  // Remove them from sites that already have the demo data.
+  `
+  DELETE FROM ratings WHERE rater_id IN (SELECT id FROM users WHERE email LIKE '%@demo.local')
+     OR ratee_id IN (SELECT id FROM users WHERE email LIKE '%@demo.local');
+  DELETE FROM stories WHERE author_id IN (SELECT id FROM users WHERE email LIKE '%@demo.local');
+  DELETE FROM deals WHERE buyer_id IN (SELECT id FROM users WHERE email LIKE '%@demo.local')
+     AND vendor_id IN (SELECT id FROM users WHERE email LIKE '%@demo.local');
+  UPDATE users SET avatar = NULL WHERE email LIKE '%@demo.local';
+  `,
 ];
 
 // How many migrations exist = the user_version of an up-to-date database.

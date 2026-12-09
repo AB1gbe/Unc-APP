@@ -1401,4 +1401,6 @@ export default {
   "C Black & Electric Blue": "C أسود وأزرق كهربائي",
   "D Indigo & Peach": "D نيلي وخوخي",
   "E Before: Blue & Yellow": "E السابق: أزرق وأصفر",
+  "Sample account": "حساب تجريبي",
+  "A made-up member from the demo data. Not a real person or shop.": "عضو وهمي من البيانات التجريبية. ليس شخصًا أو متجرًا حقيقيًا.",
 };

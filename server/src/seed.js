@@ -9,7 +9,7 @@ import { DEMO_ADS } from './demo-ads.js';
 import { hashPassword, verifyPassword } from './lib/crypto.js';
 import { DEMO_BUYERS, DEMO_REQUESTS } from './demo-requests.js';
 import { TERMS_VERSION } from './lib/terms.js';
-import { AVATAR_DIR, CHAT_DIR, COVER_DIR, LISTING_DIR, STORY_DIR, saveFiles } from './lib/uploads.js';
+import { CHAT_DIR, COVER_DIR, LISTING_DIR, saveFiles } from './lib/uploads.js';
 
 // syncPassword (session 95, the Cloudflare test site): the ADMIN_PASSWORD
 // secret is the admin's password. When the owner changes the secret, the
@@ -38,12 +38,9 @@ const demoPhoto = (dir, name) => saveFiles(dir(), [{ file: { buffer: fs.readFile
 
 function addDemoPhotos(db) {
   const userId = (email) => db.prepare('SELECT id FROM users WHERE email = ?').get(email).id;
-  // Profile photos and the shop's cover, unless already set.
-  for (const [email, file] of [['buyer@demo.local', 'avatar-sam.jpg'], ['vendor@demo.local', 'avatar-riverside.jpg'], ['freelancer@demo.local', 'avatar-alex.jpg']]) {
-    if (!db.prepare('SELECT avatar FROM users WHERE email = ?').get(email).avatar) {
-      db.prepare('UPDATE users SET avatar = ? WHERE email = ?').run(demoPhoto(AVATAR_DIR, file), email);
-    }
-  }
+  // The shop's cover, unless already set. No profile photos (session 107):
+  // demo members are made up, so they show initials, never a real
+  // person's face.
   if (!db.prepare('SELECT cover FROM users WHERE email = ?').get('vendor@demo.local').cover) {
     db.prepare('UPDATE users SET cover = ? WHERE email = ?').run(demoPhoto(COVER_DIR, 'cover-riverside.jpg'), 'vendor@demo.local');
   }
@@ -65,9 +62,6 @@ function addDemoPhotos(db) {
     `).get(buyer, userId(email));
     if (m) db.prepare('UPDATE messages SET image = ? WHERE id = ?').run(demoPhoto(CHAT_DIR, file), m.id);
   }
-  // And the "found it" story gets its photo.
-  const story = db.prepare('SELECT id FROM stories WHERE author_id = ? AND image IS NULL').get(buyer);
-  if (story) db.prepare('UPDATE stories SET image = ? WHERE id = ?').run(demoPhoto(STORY_DIR, 'story-found-it.jpg'), story.id);
 }
 
 export async function seedDemo(db) {
@@ -85,9 +79,9 @@ export async function seedDemo(db) {
   mk('freelancer@demo.local', 'Alex Finder', 'individual', 'Riffa');
   // More verified shops (session 72: Unc puts businesses first).
   const DEMO_SHOPS = [
-    ['furniture@demo.local', 'Muharraq Home & Furniture', 'Muharraq', 'Road 1105, Muharraq', 'Solid wood dining sets, sofas and majlis furniture. Delivery and assembly across Bahrain.', ['Home & Furniture'], 'cover-furniture.jpg', 'avatar-furniture.jpg'],
-    ['autoparts@demo.local', 'Riffa Auto Parts', 'East Riffa', 'Building 120, East Riffa', 'New and used parts for Japanese and American cars. We find what others don\'t stock.', ['Vehicles & Parts', 'Tools & DIY'], 'cover-autoparts.jpg', 'avatar-autoparts.jpg'],
-    ['phonefix@demo.local', 'Manama Phone Fix', 'Manama', 'Manama Souq', 'Screens, batteries and repairs for all phones, same day. Original and tested parts.', ['Phones & Tablets', 'Electronics', 'Services'], 'cover-phonefix.jpg', 'avatar-phonefix.jpg'],
+    ['furniture@demo.local', 'Muharraq Home & Furniture', 'Muharraq', 'Road 1105, Muharraq', 'Solid wood dining sets, sofas and majlis furniture. Delivery and assembly across Bahrain.', ['Home & Furniture'], 'cover-furniture.jpg'],
+    ['autoparts@demo.local', 'Riffa Auto Parts', 'East Riffa', 'Building 120, East Riffa', 'New and used parts for Japanese and American cars. We find what others don\'t stock.', ['Vehicles & Parts', 'Tools & DIY'], 'cover-autoparts.jpg'],
+    ['phonefix@demo.local', 'Manama Phone Fix', 'Manama', 'Manama Souq', 'Screens, batteries and repairs for all phones, same day. Original and tested parts.', ['Phones & Tablets', 'Electronics', 'Services'], 'cover-phonefix.jpg'],
   ];
   for (const [email, name, city] of DEMO_SHOPS) mk(email, name, 'business', city);
   for (const [email, name, city] of DEMO_BUYERS) mk(email, name, 'individual', city);
@@ -118,17 +112,18 @@ export async function seedDemo(db) {
   const hours = Array.from({ length: 7 }, (_, d) => (d === 5 ? null : { open: '09:00', close: '21:00' }));
   db.prepare('UPDATE users SET shop_area = COALESCE(shop_area, ?), shop_hours = COALESCE(shop_hours, ?) WHERE email = ?')
     .run('Block 428, Seef', JSON.stringify(hours), 'vendor@demo.local');
-  for (const [email, , , area, bio, interests, cover, avatar] of DEMO_SHOPS) {
+  for (const [email, , , area, bio, interests, cover] of DEMO_SHOPS) {
     profile.run(bio, JSON.stringify(interests), email);
     db.prepare('UPDATE users SET shop_area = COALESCE(shop_area, ?), shop_hours = COALESCE(shop_hours, ?) WHERE email = ?').run(area, JSON.stringify(hours), email);
-    const u = db.prepare('SELECT cover, avatar FROM users WHERE email = ?').get(email);
+    const u = db.prepare('SELECT cover FROM users WHERE email = ?').get(email);
     if (!u.cover) db.prepare('UPDATE users SET cover = ? WHERE email = ?').run(demoPhoto(COVER_DIR, cover), email);
-    if (!u.avatar) db.prepare('UPDATE users SET avatar = ? WHERE email = ?').run(demoPhoto(AVATAR_DIR, avatar), email);
   }
 
-  // One finished, rated deal so profiles and star ratings have something to show.
+  // One finished request with its chat. No deal record, ratings or
+  // "found it" story (session 107): reviews between made-up members
+  // would be fake reviews.
   const shop = db.prepare('SELECT id FROM users WHERE email = ?').get('vendor@demo.local').id;
-  if (!db.prepare('SELECT 1 FROM deals WHERE buyer_id = ? AND vendor_id = ?').get(buyer, shop)) {
+  if (!db.prepare(`SELECT 1 FROM listings WHERE buyer_id = ? AND title = 'Wanted: iPhone 13 charger and case'`).get(buyer)) {
     const listingId = Number(db.prepare(`
       INSERT INTO listings (buyer_id, title, description, category, budget_min, budget_max, city, status)
       VALUES (?, 'Wanted: iPhone 13 charger and case', 'Original Apple charger and a clear case.', 'Phones & Tablets', 20, 60, 'Juffair', 'fulfilled')
@@ -137,12 +132,6 @@ export async function seedDemo(db) {
     const msg = db.prepare('INSERT INTO messages (conversation_id, sender_id, body, offer_price, read_at) VALUES (?, ?, ?, ?, datetime(\'now\'))');
     msg.run(convId, shop, 'We have both in stock, boxed.', 45);
     msg.run(convId, buyer, 'Perfect, I will pick them up today.', null);
-    const dealId = Number(db.prepare('INSERT INTO deals (listing_id, conversation_id, buyer_id, vendor_id) VALUES (?, ?, ?, ?)').run(listingId, convId, buyer, shop).lastInsertRowid);
-    const rate = db.prepare('INSERT INTO ratings (deal_id, rater_id, ratee_id, stars, comment) VALUES (?, ?, ?, ?, ?)');
-    rate.run(dealId, buyer, shop, 5, 'Friendly, fast, and exactly what I asked for.');
-    rate.run(dealId, shop, buyer, 5, 'On time and easy to deal with.');
-    db.prepare('INSERT INTO stories (deal_id, author_id, body) VALUES (?, ?, ?)')
-      .run(dealId, buyer, 'Got the charger and case the same afternoon — thanks Riverside! 🙌');
   }
   // Two offers on the PS5 request, so "Compare offers" has something to show.
   const ps5 = db.prepare(`SELECT id FROM listings WHERE buyer_id = ? AND title LIKE 'Looking for a used PS5%'`).get(buyer)?.id;

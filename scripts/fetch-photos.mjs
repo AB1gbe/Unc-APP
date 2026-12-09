@@ -29,18 +29,11 @@ const PHOTOS = [
   [DEMO, 'offer-ps5-boxed.jpg', 1200, 900, 'playstation 5 box', 34956925],
   [DEMO, 'offer-ps5-disc.jpg', 1200, 900, 'playstation controller white', 3945657],
   [DEMO, 'charger-case.jpg', 1200, 900, 'phone charger cable', 4072683],
-  [DEMO, 'story-found-it.jpg', 1200, 900, 'woman holding shopping bags happy', 3775547],
-  [DEMO, 'avatar-sam.jpg', 512, 512, 'smiling man portrait', 6102841],
-  [DEMO, 'avatar-riverside.jpg', 512, 512, 'phone repair shop', 36969131],
-  [DEMO, 'avatar-alex.jpg', 512, 512, 'young man smiling portrait', 27544052],
   [DEMO, 'cover-riverside.jpg', 1600, 600, 'mobile phone shop', 11297769],
   // More demo shops (session 72: Unc puts businesses first)
   [DEMO, 'cover-furniture.jpg', 1600, 600, 'furniture showroom', 6830012],
-  [DEMO, 'avatar-furniture.jpg', 512, 512, 'furniture store owner', 8837498],
   [DEMO, 'cover-autoparts.jpg', 1600, 600, 'auto parts store shelves', 4480505],
-  [DEMO, 'avatar-autoparts.jpg', 512, 512, 'mechanic portrait', 9112798],
   [DEMO, 'cover-phonefix.jpg', 1600, 600, 'phone repair workbench', 31862953],
-  [DEMO, 'avatar-phonefix.jpg', 512, 512, 'smartphone repair technician', 19518397],
   // One example request per line of server/src/demo-requests.js (session 72)
   ...DEMO_REQUESTS.map((r) => [DEMO, r[7], 1200, 900, r[8], r[9]]),
   // Housing demo ads (session 85: photo grid like Facebook Marketplace)

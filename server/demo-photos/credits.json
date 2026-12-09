@@ -29,26 +29,6 @@
     "photographer": "Markus Winkler",
     "page": "https://www.pexels.com/photo/white-power-bank-and-blue-coated-wires-4072683/"
   },
-  "story-found-it.jpg": {
-    "pexelsId": 3775547,
-    "photographer": "Andrea Piacquadio",
-    "page": "https://www.pexels.com/photo/woman-in-black-coat-holding-a-shopping-bags-3775547/"
-  },
-  "avatar-sam.jpg": {
-    "pexelsId": 6102841,
-    "photographer": "Amir SeilSepour",
-    "page": "https://www.pexels.com/photo/portrait-of-a-man-with-a-hat-smiling-6102841/"
-  },
-  "avatar-riverside.jpg": {
-    "pexelsId": 36969131,
-    "photographer": "Clarence Gaspar",
-    "page": "https://www.pexels.com/photo/street-vendor-using-mobile-phone-in-market-36969131/"
-  },
-  "avatar-alex.jpg": {
-    "pexelsId": 27544052,
-    "photographer": "Santiago Sauceda González",
-    "page": "https://www.pexels.com/photo/a-man-with-long-hair-smiling-and-wearing-a-purple-shirt-27544052/"
-  },
   "cover-riverside.jpg": {
     "pexelsId": 11297769,
     "photographer": "Mathias Reding",
@@ -59,30 +39,15 @@
     "photographer": "Tima Miroshnichenko",
     "page": "https://www.pexels.com/photo/wood-furniture-on-display-in-an-antique-shop-6830012/"
   },
-  "avatar-furniture.jpg": {
-    "pexelsId": 8837498,
-    "photographer": "Yan Krukau",
-    "page": "https://www.pexels.com/photo/a-woman-in-white-top-and-gray-skirt-inside-an-office-8837498/"
-  },
   "cover-autoparts.jpg": {
     "pexelsId": 4480505,
     "photographer": "cottonbro studio",
     "page": "https://www.pexels.com/photo/red-and-white-vintage-car-parked-in-front-of-blue-and-white-food-stall-4480505/"
   },
-  "avatar-autoparts.jpg": {
-    "pexelsId": 9112798,
-    "photographer": "Jan Ernest",
-    "page": "https://www.pexels.com/photo/a-man-holding-a-car-part-9112798/"
-  },
   "cover-phonefix.jpg": {
     "pexelsId": 31862953,
     "photographer": "Fotografia Lui  Vlad",
     "page": "https://www.pexels.com/photo/smartphone-repair-tools-on-a-workbench-31862953/"
-  },
-  "avatar-phonefix.jpg": {
-    "pexelsId": 19518397,
-    "photographer": "Abubakar Isa",
-    "page": "https://www.pexels.com/photo/portrait-of-african-man-holding-smart-phone-19518397/"
   },
   "req-headphones.jpg": {
     "pexelsId": 32992390,

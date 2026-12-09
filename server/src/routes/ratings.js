@@ -96,6 +96,8 @@ export function ratingRoutes(db) {
         accountType: m.account_type,
         verified: true,
         idChecked: m.kyc_status === 'approved',
+        // A made-up member from the demo data (session 107): labelled on the profile.
+        sample: /@demo\.local$/.test(m.email),
         memberSince: m.created_at,
         avatarUrl: avatarUrl(m.avatar),
         bio: m.bio,

@@ -16,10 +16,6 @@ Don't use these photos to suggest a real person endorses Unc, and don't sell the
 | `server/demo-photos/offer-ps5-boxed.jpg` | Sirius Df | [Pexels 34956925](https://www.pexels.com/photo/playstation-5-console-display-in-modern-setting-34956925/) |
 | `server/demo-photos/offer-ps5-disc.jpg` | cottonbro studio | [Pexels 3945657](https://www.pexels.com/photo/white-and-black-sony-ps-4-game-controller-3945657/) |
 | `server/demo-photos/charger-case.jpg` | Markus Winkler | [Pexels 4072683](https://www.pexels.com/photo/white-power-bank-and-blue-coated-wires-4072683/) |
-| `server/demo-photos/story-found-it.jpg` | Andrea Piacquadio | [Pexels 3775547](https://www.pexels.com/photo/woman-in-black-coat-holding-a-shopping-bags-3775547/) |
-| `server/demo-photos/avatar-sam.jpg` | Amir SeilSepour | [Pexels 6102841](https://www.pexels.com/photo/portrait-of-a-man-with-a-hat-smiling-6102841/) |
-| `server/demo-photos/avatar-riverside.jpg` | Clarence Gaspar | [Pexels 36969131](https://www.pexels.com/photo/street-vendor-using-mobile-phone-in-market-36969131/) |
-| `server/demo-photos/avatar-alex.jpg` | Santiago Sauceda González | [Pexels 27544052](https://www.pexels.com/photo/a-man-with-long-hair-smiling-and-wearing-a-purple-shirt-27544052/) |
 | `server/demo-photos/cover-riverside.jpg` | Mathias Reding | [Pexels 11297769](https://www.pexels.com/photo/a-set-of-tables-and-shelves-with-displayed-cellphones-11297769/) |
 | `client/public/art/step-post.jpg` | RDNE Stock project | [Pexels 6260105](https://www.pexels.com/photo/a-person-looking-at-a-naughty-list-6260105/) |
 | `client/public/art/step-offers.jpg` | Pavel Danilyuk | [Pexels 6612691](https://www.pexels.com/photo/woman-in-black-crew-neck-shirt-taking-online-order-using-smartphone-6612691/) |
@@ -46,3 +42,5 @@ Don't use these photos to suggest a real person endorses Unc, and don't sell the
 | `client/public/art/help-payments.jpg` | Anna Tarazevich | [Pexels 5242822](https://www.pexels.com/photo/a-person-handing-bank-card-to-another-person-5242822/) |
 | `client/public/art/help-account.jpg` | Israel Torres | [Pexels 17810854](https://www.pexels.com/photo/hands-on-laptop-keyboard-17810854/) |
 | `client/public/art/help-team.jpg` | Luthfi Ramaditya | [Pexels 14566062](https://www.pexels.com/photo/close-up-shot-of-a-curly-haired-woman-wearing-hoop-earrings-and-eyeglasses-14566062/) |
+
+**Session 107:** the demo members' profile photos (`avatar-*.jpg`) and the "found it" story photo were removed. They showed real, identifiable people as made-up Unc members, which looked like fake endorsements. Demo members now show initials.

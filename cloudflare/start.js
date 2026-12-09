@@ -10,9 +10,9 @@ import { runInstallmentReminders } from '../server/src/lib/installments.js';
 import fs from 'node:fs';
 
 const PORT = 8787;
+// No photos of people (session 107): demo members are made up.
 const DEMO_PHOTOS = ['ps5-wanted.jpg', 'oak-table.jpg', 'wardrobe.jpg', 'offer-ps5-boxed.jpg', 'offer-ps5-disc.jpg', 'charger-case.jpg',
-  'story-found-it.jpg', 'avatar-sam.jpg', 'avatar-riverside.jpg', 'avatar-alex.jpg', 'cover-riverside.jpg',
-  'cover-furniture.jpg', 'avatar-furniture.jpg', 'cover-autoparts.jpg', 'avatar-autoparts.jpg', 'cover-phonefix.jpg', 'avatar-phonefix.jpg'];
+  'cover-riverside.jpg', 'cover-furniture.jpg', 'cover-autoparts.jpg', 'cover-phonefix.jpg'];
 
 export async function start(env) {
   const db = openDb(process.env.DB_FILE || '/data/unc.sqlite');
